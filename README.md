@@ -5,9 +5,10 @@ This is made out of spite - Enjoy!
 
 Dev Plan - (BASIC ASF DONT JUDGE ME RIVER I SEE YOU PEAKING)
 
-[ ] Make basic QR reader
-[ ] Make UI
-[ ] Make Nice
+- [x] Plan out how this will work
+- [ ] Make basic QR reader
+- [ ] Make UI
+- [ ] Make Nice
 
 How it will happen
 
