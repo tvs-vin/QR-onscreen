@@ -1,0 +1,53 @@
+<Window x:Class="QRO.ScreenshotViewerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Screenshot Viewer" Height="700" Width="900"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        Background="{DynamicResource WindowBackground}"
+        Foreground="{DynamicResource TextForeground}">
+    <Window.Resources>
+        <Style x:Key="ModernButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource ButtonBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ButtonForeground}"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Border.CornerRadius" Value="4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" TargetName="border" Value="0.8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid Background="{DynamicResource GridBackground}">
+        <DockPanel VerticalAlignment="Stretch">
+            <!-- Top Toolbar -->
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="12,12,12,0" Height="50" VerticalAlignment="Top">
+                <Button Name="CopyButton" Content="📋 Copy to Clipboard" Style="{StaticResource ModernButtonStyle}" Width="Auto" MinWidth="140" Margin="5" Click="CopyButton_Click"/>
+                <Button Name="ScanQRButton" Content="🔍 Scan for QR" Style="{StaticResource ModernButtonStyle}" Width="Auto" MinWidth="130" Margin="5" Click="ScanQRButton_Click"/>
+                <Button Name="RetakeButton" Content="🔄 Retake" Style="{StaticResource ModernButtonStyle}" Width="Auto" MinWidth="100" Margin="5" Click="RetakeButton_Click"/>
+                <Button Name="CropButton" Content="✂️ Crop" Style="{StaticResource ModernButtonStyle}" Width="Auto" MinWidth="100" Margin="5" Click="CropButton_Click"/>
+                <Button Name="SaveButton" Content="💾 Save" Style="{StaticResource ModernButtonStyle}" Width="Auto" MinWidth="100" Margin="5" Click="SaveButton_Click"/>
+                <Button Name="CloseButton" Content="✕ Close" Style="{StaticResource ModernButtonStyle}" Width="Auto" MinWidth="100" Margin="5" Click="CloseButton_Click"/>
+            </StackPanel>
+
+            <!-- Image Viewer -->
+            <Border DockPanel.Dock="Bottom" BorderThickness="0,1,0,0" BorderBrush="#CCCCCC" Margin="12,12,12,12">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                    <Image Name="ScreenshotImage" Stretch="Uniform"/>
+                </ScrollViewer>
+            </Border>
+        </DockPanel>
+    </Grid>
+</Window>
