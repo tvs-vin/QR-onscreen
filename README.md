@@ -2,6 +2,8 @@
 A tool for windows that lets you scan a QR code like taking a screenshot
 
 This is made out of spite - Enjoy!
+**its also not good and vibecoded**
+
 
 Dev Plan - (BASIC ASF DONT JUDGE ME RIVER I SEE YOU PEAKING)
 
